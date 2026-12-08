@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENTAL PRO | Rent a Car Albania</title>
+<meta name="description" content="Zgjidh makinën tënde dhe eksploro Shqipërinë me RENTAL PRO.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--dark:#101820;
+--gold:#c9a45c;
+--light:#f5f6f8;
+--white:#fff;
+--gray:#737b84;
+}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--dark)}
+header{
+background:#101820;color:white;padding:20px 7%;
+display:flex;align-items:center;justify-content:space-between;
+position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:30px}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.header-btn,.gold-btn{
+background:var(--gold);color:#101820;padding:13px 22px;
+border-radius:5px;text-decoration:none;font-weight:bold;border:0;cursor:pointer
+}
+.hero{
+min-height:570px;
+background:linear-gradient(90deg,rgba(8,15,23,.94),rgba(8,15,23,.25)),
+url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85') center/cover;
+display:flex;align-items:center;padding:70px 8%;color:white;
+}
+.hero-content{max-width:620px}
+.tag{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font-size:58px;line-height:1.12;margin:22px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:17px;color:#ddd;line-height:1.7;margin-bottom:30px}
+.hero-actions{display:flex;gap:15px;flex-wrap:wrap}
+.outline-btn{padding:13px 22px;border:1px solid white;color:white;text-decoration:none;border-radius:5px}
+.stats{background:#fff;display:grid;grid-template-columns:repeat(3,1fr);padding:30px 8%;text-align:center;gap:20px}
+.stat strong{font-size:25px;display:block;margin-bottom:7px}
+.stat span{color:var(--gray);font-size:13px}
+section{padding:75px 8%}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head small{color:var(--gold);font-weight:bold;letter-spacing:3px}
+.section-head h2{font-size:34px;margin:12px 0}
+.section-head p{color:var(--gray)}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.car{
+background:white;border-radius:10px;overflow:hidden;
+box-shadow:0 5px 25px rgba(0,0,0,.06);transition:.25s
+}
+.car:hover{transform:translateY(-5px)}
+.car img{width:100%;height:220px;object-fit:cover}
+.car-info{padding:22px}
+.car-info h3{font-size:21px;margin-bottom:8px}
+.car-type{color:var(--gray);font-size:13px}
+.features{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #eee;color:#626b73;font-size:12px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.price strong{font-size:23px;color:var(--dark)}
+.price span{font-size:12px;color:var(--gray)}
+.book-btn{background:var(--dark);color:white;padding:12px 16px;border:0;border-radius:5px;cursor:pointer}
+.book-btn:hover{background:var(--gold);color:var(--dark)}
+.why{background:#101820;color:white}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.why-card{padding:25px;border:1px solid #34404a;border-radius:8px}
+.why-card .icon{font-size:30px;margin-bottom:18px}
+.why-card h3{margin-bottom:12px}
+.why-card p{color:#b8c0c8;line-height:1.6;font-size:14px}
+.contact{text-align:center;background:#fff}
+.contact h2{font-size:34px;margin:15px 0}
+.contact p{color:var(--gray);margin-bottom:25px}
+footer{background:#0b1118;color:#aaa;text-align:center;padding:28px;font-size:13px}
+footer strong{color:var(--gold)}
+.modal{
+display:none;position:fixed;inset:0;background:#000b;
+z-index:30;align-items:center;justify-content:center;padding:20px
+}
+.modal-box{background:white;padding:30px;border-radius:10px;width:100%;max-width:450px;position:relative}
+.modal-box h2{margin-bottom:20px}
+.close{position:absolute;right:18px;top:15px;font-size:25px;cursor:pointer}
+input,select,textarea{
+width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ddd;
+border-radius:5px;font-size:14px
+}
+.modal-box label{font-size:13px;font-weight:bold}
+.modal-box button{width:100%;padding:14px}
+@media(max-width:850px){
+nav{display:none}
+.cars{grid-template-columns:repeat(2,1fr)}
+.hero h1{font-size:44px}
+}
+@media(max-width:600px){
+header{padding:18px 5%}
+.logo{font-size:19px}
+.header-btn{padding:11px 13px;font-size:12px}
+.hero{min-height:520px;padding:55px 6%}
+.hero h1{font-size:39px}
+.hero p{font-size:15px}
+.stats{padding:25px 4%;gap:8px}
+.stat strong{font-size:20px}
+.stat span{font-size:11px}
+section{padding:55px 5%}
+.section-head h2{font-size:27px}
+.cars,.why-grid{grid-template-columns:1fr}
+.car img{height:230px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">RENTAL<span>PRO</span></div>
+<nav>
+<a href="#home">Kryefaqja</a>
+<a href="#cars">Makinat</a>
+<a href="#why">Pse ne?</a>
+<a href="#contact">Kontakt</a>
+</nav>
+<a href="#cars" class="header-btn">Rezervo tani</a>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<div class="tag">RENT A CAR · ALBANIA</div>
+<h1>Udhëto lirshëm.<br><span>Zgjidh stilin tënd.</span></h1>
+<p>Zbulo Shqipërinë me komoditet dhe elegancë. Zgjidh makinën që të përshtatet dhe përgatitu për udhëtimin tënd të radhës.</p>
+<div class="hero-actions">
+<a href="#cars" class="gold-btn">SHIKO MAKINAT</a>
+<a href="#contact" class="outline-btn">NA KONTAKTO</a>
+</div>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><strong>24/7</strong><span>Mbështetje për klientët</span></div>
+<div class="stat"><strong>100%</strong><span>Komoditet në udhëtim</span></div>
+<div class="stat"><strong>Albania</strong><span>Eksploro Shqipërinë</span></div>
+</div>
+
+<section id="cars">
+<div class="section-head">
+<small>FLOTA JONË</small>
+<h2>Zgjidh makinën tënde</h2>
+<p>Gjej makinën ideale për udhëtimin tënd.</p>
+</div>
+
+<div class="cars">
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85" alt="Chevrolet Camaro">
+<div class="car-info">
+<h3>Chevrolet Camaro</h3>
+<div class="car-type">Sport · Automatic</div>
+<div class="features"><span>⚙ Automatike</span><span>👤 4 vende</span><span>⛽ Benzinë</span></div>
+<div class="price-row">
+<div class="price"><strong>€85</strong> <span>/ ditë</span></div>
+<button class="book-btn" onclick="openBooking('Chevrolet Camaro')">Rezervo</button>
+</div>
+</div>
+</div>
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85" alt="Mercedes Benz">
+<div class="car-info">
+<h3>Mercedes-Benz C-Class</h3>
+<div class="car-type">Premium · Automatic</div>
+<div class="features"><span>⚙ Automatike</span><span>👤 5 vende</span><span>⛽ Diesel</span></div>
+<div class="price-row">
+<div class="price"><strong>€65</strong> <span>/ ditë</span></div>
+<button class="book-btn" onclick="openBooking('Mercedes-Benz C-Class')">Rezervo</button>
+</div>
+</div>
+</div>
+
+<div class="car">
+<img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="SUV">
+<div class="car-info">
+<h3>Range Rover Sport</h3>
+<div class="car-type">SUV · Luxury</div>
+<div class="features"><span>⚙ Automatike</span><span>👤 5 vende</span><span>⛽ Diesel</span></div>
+<div class="price-row">
+<div class="price"><strong>€110</strong> <span>/ ditë</span></div>
+<button class="book-btn" onclick="openBooking('Range Rover Sport')">Rezervo</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="why" id="why">
+<div class="section-head">
+<small>PSE TË NA ZGJEDHËSH</small>
+<h2>Udhëto pa shqetësime</h2>
+<p style="color:#b8c0c8">Shërbim i thjeshtë, komoditet dhe fleksibilitet.</p>
+</div>
+<div class="why-grid">
+<div class="why-card"><div class="icon">🚘</div><h3>Makina cilësore</h3><p>Një flotë makinash për nevoja dhe udhëtime të ndryshme.</p></div>
+<div class="why-card"><div class="icon">🕒</div><h3>Rezervim i lehtë</h3><p>Dërgo kërkesën tënde online në pak hapa.</p></div>
+<div class="why-card"><div class="icon">🤝</div><h3>Mbështetje</h3><p>Jemi këtu për të të ndihmuar gjatë procesit të rezervimit.</p></div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="tag">JEMI KËTU PËR TY</div>
+<h2>Gati për udhëtimin tënd?</h2>
+<p>Na kontakto për informacion dhe rezervime.</p>
+<a href="#cars" class="gold-btn">ZGJIDH MAKINËN</a>
+</section>
+
+<footer>
+© 2026 <strong>RENTAL PRO</strong> · Rent a Car Albania
+</footer>
+
+<div class="modal" id="bookingModal">
+<div class="modal-box">
+<span class="close" onclick="closeBooking()">×</span>
+<h2>Kërko rezervim</h2>
+<form id="bookingForm">
+<label>Makina</label>
+<input id="selectedCar" readonly>
+<label>Emri dhe mbiemri</label>
+<input id="customerName" required placeholder="Emri juaj">
+<label>Numri i telefonit</label>
+<input id="customerPhone" required type="tel" placeholder="+355...">
+<label>Data e marrjes</label>
+<input id="startDate" type="date" required>
+<label>Data e kthimit</label>
+<input id="endDate" type="date" required>
+<button class="gold-btn" type="submit">DËRGO KËRKESËN</button>
+</form>
+</div>
+</div>
+
+<script>
+function openBooking(car){
+document.getElementById("selectedCar").value=car;
+document.getElementById("bookingModal").style.display="flex";
+}
+function closeBooking(){
+document.getElementById("bookingModal").style.display="none";
+}
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Dizajni i formularit është gati. Në hapin tjetër do ta lidhim me databazën që rezervimet të ruhen dhe të shfaqen në ADMIN.");
+});
+</script>
+
+</body>
+</html>
