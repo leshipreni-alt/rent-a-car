@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENTAL PRO | ADMIN</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#101820;color:#fff;padding:20px}
+.container{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+h1 span{color:#c9a45c}
+h2{margin-bottom:20px}
+.card{background:#1b2732;padding:25px;border-radius:10px;margin-bottom:25px}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:0;border-radius:5px}
+button{padding:12px 17px;border:0;border-radius:5px;background:#c9a45c;color:#101820;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.logout{background:#444;color:white}
+.hidden{display:none!important}
+.message{margin:12px 0;color:#c9a45c}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #34404a;font-size:13px}
+th{color:#c9a45c}
+.table-wrap{overflow-x:auto}
+.status{padding:6px 9px;border-radius:4px;background:#34404a}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{padding:8px;font-size:12px}
+.delete{background:#a83c3c;color:white}
+.car-item{padding:15px 0;border-bottom:1px solid #34404a;display:flex;justify-content:space-between;gap:15px}
+label{font-size:13px;color:#ddd}
+#loginBox{max-width:420px;margin:80px auto}
+@media(max-width:600px){
+body{padding:12px}
+.card{padding:17px}
+header{align-items:flex-start}
+h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div id="loginBox" class="card">
+<h1>RENTAL<span>PRO</span></h1>
+<h2 style="margin-top:20px">Hyrje ADMIN</h2>
+
+<form id="loginForm">
+<label>Email</label>
+<input id="email" type="email" required placeholder="Email">
+
+<label>Fjalëkalimi</label>
+<input id="password" type="password" required placeholder="Fjalëkalimi">
+
+<button type="submit">HYR NË PANEL</button>
+</form>
+
+<div id="loginMsg" class="message"></div>
+</div>
+
+<div id="adminPanel" class="hidden">
+
+<header>
+<h1>RENTAL<span>PRO</span> ADMIN</h1>
+<button class="logout" id="logoutBtn">Dil nga llogaria</button>
+</header>
+
+<div class="card">
+<h2>Rezervimet</h2>
+<p id="bookingMsg" class="message"></p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Klienti</th>
+<th>Telefoni</th>
+<th>Makina</th>
+<th>Marrja</th>
+<th>Kthimi</th>
+<th>Statusi</th>
+<th>Veprime</th>
+</tr>
+</thead>
+<tbody id="bookingsBody"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>Shto makinë të re</h2>
+
+<form id="carForm">
+<label>Emri i makinës</label>
+<input id="carName" required placeholder="Mercedes-Benz E-Class">
+
+<label>Kategoria</label>
+<input id="carCategory" placeholder="Premium">
+
+<label>Viti</label>
+<input id="carYear" type="number" placeholder="2022">
+
+<label>Transmisioni</label>
+<select id="carTransmission">
+<option value="Automatike">Automatike</option>
+<option value="Manuale">Manuale</option>
+</select>
+
+<label>Vendet</label>
+<input id="carSeats" type="number" placeholder="5">
+
+<label>Karburanti</label>
+<select id="carFuel">
+<option value="Diesel">Diesel</option>
+<option value="Benzinë">Benzinë</option>
+<option value="Hibrid">Hibrid</option>
+<option value="Elektrike">Elektrike</option>
+</select>
+
+<label>Çmimi për ditë (€)</label>
+<input id="carPrice" type="number" min="1" step="0.01" required placeholder="65">
+
+<label>Linku i fotos</label>
+<input id="carImage" type="url" placeholder="https://...">
+
+<button type="submit">SHTO MAKINËN</button>
+</form>
+
+<p id="carMsg" class="message"></p>
+</div>
+
+<div class="card">
+<h2>Menaxho makinat</h2>
+<div id="carsList"></div>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://neqhdjcplmehypwkaefo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ZQuTUkFpi2BgGias1R3tUA__dSo3qgS";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function message(id,text){
+    $(id).textContent = text;
+}
+
+function safe(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+$("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    message("loginMsg","Duke u lidhur...");
+
+    const {error} = await supabase.auth.signInWithPassword({
+        email:$("email").value.trim(),
+        password:$("password").value
+    });
+
+    if(error){
+        message("loginMsg","Gabim: kontrollo email-in dhe fjalëkalimin.");
+        return;
+    }
+
+    await showAdmin();
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    $("adminPanel").classList.add("hidden");
+    $("loginBox").classList.remove("hidden");
+});
+
+async function showAdmin(){
+    const {data:{session}} = await supabase.auth.getSession();
+
+    if(!session){
+        $("adminPanel").classList.add("hidden");
+        $("loginBox").classList.remove("hidden");
+        return;
+    }
+
+    $("loginBox").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+
+    await loadBookings();
+    await loadCars();
+}
+
+async function loadBookings(){
+    message("bookingMsg","Duke ngarkuar rezervimet...");
+
+    const {data,error} = await supabase
+        .from("bookings")
+        .select("*")
+        .order("created_at",{ascending:false});
+
+    if(error){
+        message("bookingMsg","Nuk mund të ngarkohen rezervimet.");
+        console.error(error);
+        return;
+    }
+
+    const body = $("bookingsBody");
+    body.innerHTML = "";
+
+    if(!data.length){
+        message("bookingMsg","Nuk ka ende rezervime.");
+        return;
+    }
+
+    message("bookingMsg","Gjithsej rezervime: "+data.length);
+
+    data.forEach(b => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+        <td>${safe(b.id)}</td>
+        <td>${safe(b.customer_name)}</td>
+        <td>${safe(b.customer_phone)}</td>
+        <td>${safe(b.car_name)}</td>
+        <td>${safe(b.start_date)}</td>
+        <td>${safe(b.end_date)}</td>
+        <td><span class="status">${safe(b.status)}</span></td>
+        <td>
+            <div class="actions">
+                <button data-id="${safe(b.id)}" data-status="Konfirmuar">Prano</button>
+                <button data-id="${safe(b.id)}" data-status="Refuzuar" class="delete">Refuzo</button>
+                <button data-id="${safe(b.id)}" data-status="Përfunduar">Përfunduar</button>
+            </div>
+        </td>`;
+
+        body.appendChild(row);
+    });
+
+    body.querySelectorAll("button[data-id]").forEach(button => {
+        button.addEventListener("click", async () => {
+            const id = button.dataset.id;
+            const status = button.dataset.status;
+
+            button.disabled = true;
+
+            const {error} = await supabase
+                .from("bookings")
+                .update({status})
+                .eq("id",id);
+
+            if(error){
+                alert("Statusi nuk u ndryshua.");
+                console.error(error);
+            }else{
+                await loadBookings();
+            }
+        });
+    });
+}
+
+$("carForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const button = $("carForm").querySelector("button");
+    button.disabled = true;
+
+    const {error} = await supabase.from("cars").insert({
+        name:$("carName").value.trim(),
+        category:$("carCategory").value.trim(),
+        year:$("carYear").value ? Number($("carYear").value) : null,
+        transmission:$("carTransmission").value,
+        seats:$("carSeats").value ? Number($("carSeats").value) : null,
+        fuel:$("carFuel").value,
+        price_per_day:Number($("carPrice").value),
+        image_url:$("carImage").value.trim() || null,
+        active:true
+    });
+
+    button.disabled = false;
+
+    if(error){
+        message("carMsg","Makina nuk u shtua. Kontrollo të dhënat.");
+        console.error(error);
+        return;
+    }
+
+    message("carMsg","Makina u shtua me sukses!");
+    $("carForm").reset();
+
+    await loadCars();
+});
+
+async function loadCars(){
+    const {data,error} = await supabase
+        .from("cars")
+        .select("*")
+        .order("id",{ascending:false});
+
+    if(error){
+        $("carsList").textContent = "Nuk mund të ngarkohen makinat.";
+        console.error(error);
+        return;
+    }
+
+    $("carsList").innerHTML = "";
+
+    if(!data.length){
+        $("carsList").textContent = "Nuk ka makina të regjistruara në databazë.";
+        return;
+    }
+
+    data.forEach(car => {
+        const item = document.createElement("div");
+        item.className = "car-item";
+
+        item.innerHTML = `
+        <div>
+            <strong>${safe(car.name)}</strong><br>
+            <small>€${safe(car.price_per_day)} / ditë · ${car.active ? "Aktive" : "Jo aktive"}</small>
+        </div>
+        <div class="actions">
+            <button data-toggle="${safe(car.id)}">
+                ${car.active ? "Çaktivizo" : "Aktivizo"}
+            </button>
+            <button class="delete" data-delete="${safe(car.id)}">Fshi</button>
+        </div>`;
+
+        $("carsList").appendChild(item);
+    });
+
+    $("carsList").querySelectorAll("[data-toggle]").forEach(button => {
+        button.addEventListener("click", async () => {
+            const car = data.find(c => String(c.id) === button.dataset.toggle);
+
+            const {error} = await supabase
+                .from("cars")
+                .update({active:!car.active})
+                .eq("id",car.id);
+
+            if(error){
+                alert("Nuk u ndryshua makina.");
+                return;
+            }
+
+            await loadCars();
+        });
+    });
+
+    $("carsList").querySelectorAll("[data-delete]").forEach(button => {
+        button.addEventListener("click", async () => {
+            if(!confirm("A dëshiron ta fshish këtë makinë?")) return;
+
+            const {error} = await supabase
+                .from("cars")
+                .delete()
+                .eq("id",button.dataset.delete);
+
+            if(error){
+                alert("Makina nuk u fshi.");
+                console.error(error);
+                return;
+            }
+
+            await loadCars();
+        });
+    });
+}
+
+supabase.auth.onAuthStateChange((_event,session) => {
+    if(!session){
+        $("adminPanel").classList.add("hidden");
+        $("loginBox").classList.remove("hidden");
+    }
+});
+
+await showAdmin();
+</script>
+
+</body>
+</html>
