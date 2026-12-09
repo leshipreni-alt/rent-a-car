@@ -1,4 +1,4 @@
-Po } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://neqhdjcplmehypwkaefo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ZQuTUkFpi2BgGias1R3tUA__dSo3qgS";
@@ -21,10 +21,7 @@ function safe(value) {
 async function loadPublicCars() {
     const container = document.querySelector(".cars");
 
-    if (!container) {
-        console.error("Nuk u gjet seksioni .cars");
-        return;
-    }
+    if (!container) return;
 
     const { data, error } = await supabase
         .from("cars")
@@ -49,10 +46,7 @@ async function loadPublicCars() {
         card.className = "car";
 
         card.innerHTML = `
-            <img
-                src="${safe(car.image_url || "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85")}"
-                alt="${safe(car.name)}"
-            >
+            <img src="${safe(car.image_url || "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85")}" alt="${safe(car.name)}">
 
             <div class="car-info">
                 <h3>${safe(car.name)}</h3>
@@ -74,9 +68,7 @@ async function loadPublicCars() {
                         <span>/ ditë</span>
                     </div>
 
-                    <button class="book-btn" type="button">
-                        Rezervo
-                    </button>
+                    <button class="book-btn" type="button">Rezervo</button>
                 </div>
             </div>
         `;
@@ -101,11 +93,24 @@ if (form) {
         const carName = $("selectedCar").value.trim();
         const customerName = $("customerName").value.trim();
         const customerPhone = $("customerPhone").value.trim();
+        const customerEmail = $("customerEmail").value.trim();
         const startDate = $("startDate").value;
         const endDate = $("endDate").value;
 
-        if (!carName || !customerName || !customerPhone || !startDate || !endDate) {
-            alert("Plotëso të gjitha fushat e detyrueshme.");
+        if (
+            !carName ||
+            !customerName ||
+            !customerPhone ||
+            !customerEmail ||
+            !startDate ||
+            !endDate
+        ) {
+            alert("Plotëso të gjitha fushat, përfshirë email-in.");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+            alert("Vendos një email të vlefshëm.");
             return;
         }
 
@@ -119,32 +124,40 @@ if (form) {
         button.disabled = true;
         button.textContent = "Duke dërguar...";
 
-        const { error } = await supabase
-            .from("bookings")
-            .insert({
-                car_name: carName,
-                customer_name: customerName,
-                customer_phone: customerPhone,
-                start_date: startDate,
-                end_date: endDate,
-                status: "E re"
-            });
+        try {
+            const { error } = await supabase
+                .from("bookings")
+                .insert({
+                    car_name: carName,
+                    customer_name: customerName,
+                    customer_phone: customerPhone,
+                    customer_email: customerEmail,
+                    start_date: startDate,
+                    end_date: endDate,
+                    status: "E re"
+                });
 
-        button.disabled = false;
-        button.textContent = "DËRGO KËRKESËN";
+            if (error) {
+                console.error("Gabim gjatë rezervimit:", error);
+                alert("Rezervimi nuk u dërgua: " + error.message);
+                return;
+            }
 
-        if (error) {
+            alert("Kërkesa u regjistrua me sukses!");
+
+            form.reset();
+
+            if (typeof window.closeBooking === "function") {
+                window.closeBooking();
+            }
+
+        } catch (error) {
             console.error(error);
-            alert("Rezervimi nuk u dërgua. Provo përsëri.");
-            return;
-        }
+            alert("Ndodhi një gabim gjatë dërgimit të rezervimit.");
 
-        alert("Kërkesa u regjistrua me sukses!");
-
-        form.reset();
-
-        if (typeof window.closeBooking === "function") {
-            window.closeBooking();
+        } finally {
+            button.disabled = false;
+            button.textContent = "DËRGO KËRKESËN";
         }
     });
 }
