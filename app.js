@@ -1,4 +1,4 @@
- { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+ } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://neqhdjcplmehypwkaefo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ZQuTUkFpi2BgGias1R3tUA__dSo3qgS";
