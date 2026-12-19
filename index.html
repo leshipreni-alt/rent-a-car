@@ -1,416 +1,551 @@
-!DOCTYPE html>
-<html lang="sq">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RENTAL PRO | Rent a Car Albania</title>
-<meta name="description" content="Zgjidh makinën tënde dhe eksploro Shqipërinë me RENTAL PRO.">
-
+<title>ELITE MOTORS | Luxury Car Rental in Albania</title>
+<meta name="description" content="ELITE MOTORS – Premium luxury car rentals in Albania. Audi A6, A7, RS6 and Mercedes-Benz S-Class. Tirana Airport & Tirana City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
 :root{
---dark:#101820;
---gold:#c9a45c;
---light:#f5f6f8;
---white:#fff;
---gray:#737b84;
+  --bg:#101010;
+  --bg-2:#161616;
+  --bg-3:#1d1d1d;
+  --gold:#C7A66A;
+  --gold-light:#e0c690;
+  --white:#ffffff;
+  --muted:#a8a8a8;
+  --line:rgba(199,166,106,.25);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Montserrat',sans-serif;
 }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,92%);margin:0 auto}
+section{padding:110px 0}
+.eyebrow{font-size:.75rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:18px;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+h2.title{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:20px}
+.divider{width:70px;height:1px;background:var(--gold);margin:24px 0}
+.center{text-align:center}
+.center .divider{margin:24px auto}
+.lead{color:var(--muted);max-width:640px}
+.center .lead{margin:0 auto}
 
-body{
-font-family:Arial,sans-serif;
-background:var(--light);
-color:var(--dark)
-}
+/* Buttons */
+.btn{display:inline-block;padding:16px 38px;font-family:var(--sans);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);cursor:pointer;transition:all .4s ease;background:transparent;color:var(--white);position:relative;overflow:hidden}
+.btn-gold{background:var(--gold);color:#101010}
+.btn-gold:hover{background:var(--gold-light);box-shadow:0 0 30px rgba(199,166,106,.35)}
+.btn-outline:hover{background:var(--gold);color:#101010}
+.btn-wa{background:#25D366;border-color:#25D366;color:#0b0b0b}
+.btn-wa:hover{background:#3be37b;box-shadow:0 0 30px rgba(37,211,102,.3)}
 
-header{
-background:#101820;
-color:white;
-padding:20px 7%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-position:sticky;
-top:0;
-z-index:10;
-}
-
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+/* Nav */
+header{position:fixed;top:0;left:0;width:100%;z-index:100;transition:all .4s ease;padding:26px 0}
+header.scrolled{background:rgba(16,16,16,.95);backdrop-filter:blur(12px);padding:16px 0;border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--serif);font-size:1.7rem;letter-spacing:.2em;font-weight:600;cursor:pointer}
 .logo span{color:var(--gold)}
-nav{display:flex;gap:30px}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:400;position:relative;padding:6px 0;cursor:pointer;transition:color .3s}
+.nav ul a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .4s}
+.nav ul a:hover{color:var(--gold)}
+.nav ul a:hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:6px;cursor:pointer;z-index:101}
+.burger span{width:28px;height:1px;background:var(--gold);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-.header-btn,.gold-btn{
-background:var(--gold);
-color:#101820;
-padding:13px 22px;
-border-radius:5px;
-text-decoration:none;
-font-weight:bold;
-border:0;
-cursor:pointer
+/* Hero */
+.hero{height:100vh;min-height:680px;position:relative;display:flex;align-items:center;padding:0;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=80') center/cover;transform:scale(1.1);animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,16,16,.92) 0%,rgba(16,16,16,.55) 55%,rgba(16,16,16,.3) 100%),linear-gradient(0deg,#101010 0%,transparent 40%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.hero-brand{font-size:.85rem;letter-spacing:.6em;color:var(--gold);margin-bottom:28px;display:block;opacity:0;animation:fadeUp 1s .3s forwards}
+.hero h1{font-size:clamp(2.8rem,7.5vw,6rem);margin-bottom:24px;opacity:0;animation:fadeUp 1s .6s forwards}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{font-size:1.1rem;color:#d6d6d6;letter-spacing:.1em;margin-bottom:46px;opacity:0;animation:fadeUp 1s .9s forwards}
+.hero-btns{display:flex;gap:20px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s 1.2s forwards}
+.scroll-ind{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;width:1px;height:70px;background:linear-gradient(var(--gold),transparent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(50px);transition:all 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+
+/* Fleet */
+#fleet{background:var(--bg-2)}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:40px;margin-top:70px}
+.car-card{background:var(--bg);border:1px solid var(--line);overflow:hidden;transition:all .5s;position:relative}
+.car-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 25px 60px rgba(0,0,0,.6)}
+.car-img{position:relative;height:300px;overflow:hidden}
+.car-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.car-card:hover .car-img img{transform:scale(1.08)}
+.car-img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,16,16,.8),transparent 50%)}
+.plate{position:absolute;bottom:18px;left:18px;z-index:2;background:#f4f4f4;color:#111;border:2px solid #111;border-radius:4px;display:flex;align-items:stretch;font-family:'Montserrat',sans-serif;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.5);overflow:hidden}
+.plate .eu{background:#c8102e;color:#fff;font-size:.55rem;padding:4px 6px;display:flex;align-items:center;letter-spacing:.05em;font-weight:600}
+.plate .num{padding:4px 14px;font-size:.95rem;letter-spacing:.12em}
+.car-body{padding:34px}
+.car-year{color:var(--gold);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase}
+.car-body h3{font-size:2rem;margin:8px 0 14px}
+.car-body p{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+.specs{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:26px;font-size:.75rem;color:#ccc;letter-spacing:.08em}
+.specs span{display:flex;align-items:center;gap:8px}
+.specs span::before{content:'◆';color:var(--gold);font-size:.5rem}
+.price{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:1px solid var(--line);margin-bottom:22px}
+.price small{color:var(--muted);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.price strong{font-family:var(--serif);font-size:1.4rem;color:var(--gold);font-weight:500}
+.card-btns{display:flex;gap:12px}
+.card-btns .btn{flex:1;text-align:center;padding:14px 10px}
+
+/* Detail page */
+#detail{display:none;padding-top:140px;min-height:100vh}
+.back{display:inline-flex;gap:10px;align-items:center;color:var(--gold);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;margin-bottom:40px}
+.back:hover{color:var(--gold-light)}
+.detail-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
+.detail-img{position:relative;border:1px solid var(--line);overflow:hidden}
+.detail-img img{width:100%;height:520px;object-fit:cover}
+.detail-info h1{font-size:clamp(2.4rem,5vw,3.8rem);margin:10px 0 20px}
+.detail-info .desc{color:var(--muted);margin-bottom:30px}
+.spec-table{width:100%;border-collapse:collapse;margin-bottom:30px}
+.spec-table td{padding:14px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.spec-table td:first-child{color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-size:.72rem;width:45%}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:34px;font-size:.85rem;color:#ddd}
+.features li{list-style:none;padding-left:20px;position:relative}
+.features li::before{content:'◆';position:absolute;left:0;color:var(--gold);font-size:.55rem;top:6px}
+.note{font-size:.75rem;color:var(--muted);margin-top:18px;font-style:italic}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;height:560px;object-fit:cover;filter:brightness(.85)}
+.about-img::before{content:'';position:absolute;top:-20px;left:-20px;width:60%;height:60%;border:1px solid var(--gold);z-index:-1}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.stats{display:flex;gap:44px;margin-top:36px;flex-wrap:wrap}
+.stat strong{display:block;font-family:var(--serif);font-size:2.6rem;color:var(--gold);font-weight:500}
+.stat span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* Services */
+#services{background:var(--bg-2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-top:70px}
+.card{padding:46px 34px;border:1px solid var(--line);background:var(--bg);transition:all .5s;text-align:center}
+.card:hover{border-color:var(--gold);transform:translateY(-6px);background:linear-gradient(180deg,rgba(199,166,106,.07),transparent)}
+.card .icon{font-size:2rem;color:var(--gold);margin-bottom:22px;font-family:var(--serif)}
+.card h3{font-size:1.5rem;margin-bottom:12px}
+.card p{color:var(--muted);font-size:.9rem}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px;margin-top:70px}
+.why{display:flex;gap:24px}
+.why .num{font-family:var(--serif);font-size:3.4rem;color:var(--gold);line-height:1;opacity:.8}
+.why h3{font-size:1.5rem;margin-bottom:8px}
+.why p{color:var(--muted);font-size:.9rem}
+
+/* Locations */
+#locations{background:var(--bg-2)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:70px}
+.loc{position:relative;height:380px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end}
+.loc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s;filter:brightness(.55)}
+.loc:hover img{transform:scale(1.08)}
+.loc div{position:relative;padding:36px;z-index:2;background:linear-gradient(0deg,rgba(16,16,16,.95),transparent);width:100%}
+.loc h3{font-size:2rem;margin:6px 0}
+.loc p{color:#ccc;font-size:.88rem}
+
+/* Booking */
+.booking-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:start;margin-top:20px}
+.booking-side p{color:var(--muted);margin-bottom:18px}
+.notice{border:1px solid var(--gold);padding:22px 26px;background:rgba(199,166,106,.07);font-size:.85rem;margin:28px 0;color:#e8e8e8}
+.notice strong{color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-size:.72rem;display:block;margin-bottom:6px}
+form{background:var(--bg-2);padding:46px;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{margin-bottom:24px}
+label{display:block;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:500}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.15);color:var(--white);padding:15px 16px;font-family:var(--sans);font-size:.9rem;font-weight:300;transition:border .3s;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+select option{background:#101010}
+textarea{resize:vertical;min-height:100px}
+input[type=date]{color-scheme:dark}
+.form-btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.form-btns .btn{flex:1;min-width:200px;text-align:center}
+#formMsg{margin-top:22px;padding:16px;border:1px solid var(--gold);color:var(--gold-light);font-size:.85rem;display:none}
+
+/* Contact */
+#contact{background:var(--bg-2)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;margin-top:70px}
+.contact-item{text-align:center;padding:40px 20px;border:1px solid var(--line);background:var(--bg);transition:.4s}
+.contact-item:hover{border-color:var(--gold)}
+.contact-item h4{font-size:.72rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.contact-item p,.contact-item a{color:#ddd;font-size:.95rem}
+.contact-item a:hover{color:var(--gold)}
+
+/* Footer */
+footer{padding:80px 0 30px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;margin-bottom:60px}
+.foot-grid p{color:var(--muted);font-size:.88rem;margin-top:16px;max-width:340px}
+.foot-grid h4{font-family:var(--serif);font-size:1.3rem;color:var(--gold);margin-bottom:20px;font-weight:500}
+.foot-grid ul{list-style:none}
+.foot-grid li{margin-bottom:10px;font-size:.85rem;color:var(--muted)}
+.foot-grid li a:hover{color:var(--gold)}
+.social{display:flex;gap:14px;margin-top:6px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.4s;color:var(--gold)}
+.social a:hover{background:var(--gold);color:#101010;transform:translateY(-4px)}
+.social svg{width:18px;height:18px;fill:currentColor}
+.copy{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.75rem;color:var(--muted);letter-spacing:.08em}
+
+/* Floating WhatsApp */
+.wa-float{position:fixed;right:24px;bottom:24px;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:90;box-shadow:0 8px 28px rgba(0,0,0,.5);transition:.3s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* Responsive */
+@media(max-width:980px){
+  .burger{display:flex}
+  .nav ul{position:fixed;inset:0;background:rgba(16,16,16,.98);flex-direction:column;justify-content:center;align-items:center;gap:36px;transform:translateX(100%);transition:transform .5s}
+  .nav ul.open{transform:none}
+  .nav ul a{font-size:.95rem}
+  .about-grid,.booking-wrap,.detail-grid,.loc-grid{grid-template-columns:1fr;gap:50px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .fleet-grid{grid-template-columns:1fr}
+  section{padding:80px 0}
 }
-
-.hero{
-min-height:570px;
-background:
-linear-gradient(90deg,rgba(8,15,23,.94),rgba(8,15,23,.25)),
-url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85') center/cover;
-display:flex;
-align-items:center;
-padding:70px 8%;
-color:white;
-}
-
-.hero-content{max-width:620px}
-.tag{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
-.hero h1{font-size:58px;line-height:1.12;margin:22px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{font-size:17px;color:#ddd;line-height:1.7;margin-bottom:30px}
-.hero-actions{display:flex;gap:15px;flex-wrap:wrap}
-
-.outline-btn{
-padding:13px 22px;
-border:1px solid white;
-color:white;
-text-decoration:none;
-border-radius:5px
-}
-
-.stats{
-background:#fff;
-display:grid;
-grid-template-columns:repeat(3,1fr);
-padding:30px 8%;
-text-align:center;
-gap:20px
-}
-
-.stat strong{font-size:25px;display:block;margin-bottom:7px}
-.stat span{color:var(--gray);font-size:13px}
-section{padding:75px 8%}
-
-.section-head{text-align:center;margin-bottom:40px}
-.section-head small{color:var(--gold);font-weight:bold;letter-spacing:3px}
-.section-head h2{font-size:34px;margin:12px 0}
-.section-head p{color:var(--gray)}
-
-.cars{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:25px
-}
-
-.car{
-background:white;
-border-radius:10px;
-overflow:hidden;
-box-shadow:0 5px 25px rgba(0,0,0,.06);
-transition:.25s
-}
-
-.car:hover{transform:translateY(-5px)}
-.car img{width:100%;height:220px;object-fit:cover}
-.car-info{padding:22px}
-.car-info h3{font-size:21px;margin-bottom:8px}
-.car-type{color:var(--gray);font-size:13px}
-
-.features{
-display:flex;
-justify-content:space-between;
-padding:18px 0;
-border-bottom:1px solid #eee;
-color:#626b73;
-font-size:12px
-}
-
-.price-row{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-top:18px
-}
-
-.price strong{font-size:23px;color:var(--dark)}
-.price span{font-size:12px;color:var(--gray)}
-
-.book-btn{
-background:var(--dark);
-color:white;
-padding:12px 16px;
-border:0;
-border-radius:5px;
-cursor:pointer
-}
-
-.book-btn:hover{background:var(--gold);color:var(--dark)}
-.why{background:#101820;color:white}
-
-.why-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:30px
-}
-
-.why-card{
-padding:25px;
-border:1px solid #34404a;
-border-radius:8px
-}
-
-.why-card .icon{font-size:30px;margin-bottom:18px}
-.why-card h3{margin-bottom:12px}
-.why-card p{color:#b8c0c8;line-height:1.6;font-size:14px}
-
-.contact{text-align:center;background:#fff}
-.contact h2{font-size:34px;margin:15px 0}
-.contact p{color:var(--gray);margin-bottom:25px}
-
-footer{
-background:#0b1118;
-color:#aaa;
-text-align:center;
-padding:28px;
-font-size:13px
-}
-
-footer strong{color:var(--gold)}
-
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:#000b;
-z-index:30;
-align-items:center;
-justify-content:center;
-padding:20px
-}
-
-.modal-box{
-background:white;
-padding:30px;
-border-radius:10px;
-width:100%;
-max-width:450px;
-position:relative;
-max-height:90vh;
-overflow-y:auto
-}
-
-.modal-box h2{margin-bottom:20px}
-.close{position:absolute;right:18px;top:15px;font-size:25px;cursor:pointer}
-
-input,select,textarea{
-width:100%;
-padding:13px;
-margin:7px 0 14px;
-border:1px solid #ddd;
-border-radius:5px;
-font-size:14px
-}
-
-.modal-box label{font-size:13px;font-weight:bold}
-.modal-box button{width:100%;padding:14px}
-
-button:disabled{opacity:.6;cursor:not-allowed}
-
-@media(max-width:850px){
-nav{display:none}
-.cars{grid-template-columns:repeat(2,1fr)}
-.hero h1{font-size:44px}
-}
-
 @media(max-width:600px){
-header{padding:18px 5%}
-.logo{font-size:19px}
-.header-btn{padding:11px 13px;font-size:12px}
-.hero{min-height:520px;padding:55px 6%}
-.hero h1{font-size:39px}
-.hero p{font-size:15px}
-.stats{padding:25px 4%;gap:8px}
-.stat strong{font-size:20px}
-.stat span{font-size:11px}
-section{padding:55px 5%}
-.section-head h2{font-size:27px}
-.cars,.why-grid{grid-template-columns:1fr}
-.car img{height:230px}
+  .row{grid-template-columns:1fr;gap:0}
+  form{padding:28px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  .car-img{height:240px}
+  .car-body{padding:26px}
+  .detail-img img{height:320px}
+  .about-img img{height:380px}
+  .features{grid-template-columns:1fr}
+  .card-btns{flex-direction:column}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-<div class="logo">RENTAL<span>PRO</span></div>
-<nav>
-<a href="#home">Kryefaqja</a>
-<a href="#cars">Makinat</a>
-<a href="#why">Pse ne?</a>
-<a href="#contact">Kontakt</a>
-</nav>
-<a href="#cars" class="header-btn">Rezervo tani</a>
+<header id="header">
+  <div class="container nav">
+    <div class="logo" onclick="goHome('top')">ELITE <span>MOTORS</span></div>
+    <ul id="menu">
+      <li><a onclick="goHome('top')">Home</a></li>
+      <li><a onclick="goHome('fleet')">Fleet</a></li>
+      <li><a onclick="goHome('about')">About</a></li>
+      <li><a onclick="goHome('services')">Services</a></li>
+      <li><a onclick="goHome('locations')">Locations</a></li>
+      <li><a onclick="goHome('booking')">Booking</a></li>
+      <li><a onclick="goHome('contact')">Contact</a></li>
+    </ul>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
 </header>
 
-<div class="hero" id="home">
-<div class="hero-content">
-<div class="tag">RENT A CAR · ALBANIA</div>
-<h1>Udhëto lirshëm.<br><span>Zgjidh stilin tënd.</span></h1>
-<p>
-Zbulo Shqipërinë me komoditet dhe elegancë.
-Zgjidh makinën që të përshtatet dhe përgatitu
-për udhëtimin tënd të radhës.
-</p>
-<div class="hero-actions">
-<a href="#cars" class="gold-btn">SHIKO MAKINAT</a>
-<a href="#contact" class="outline-btn">NA KONTAKTO</a>
-</div>
-</div>
-</div>
+<main id="home">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-brand">ELITE MOTORS</span>
+        <h1>EXPERIENCE LUXURY.<br><em>DRIVE ALBANIA.</em></h1>
+        <p>Premium car rentals in Albania.</p>
+        <div class="hero-btns">
+          <a class="btn btn-gold" onclick="goHome('fleet')">Explore Our Fleet</a>
+          <a class="btn btn-outline" onclick="goHome('booking')">Book Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-ind"></div>
+  </section>
 
-<div class="stats">
-<div class="stat"><strong>24/7</strong><span>Mbështetje për klientët</span></div>
-<div class="stat"><strong>100%</strong><span>Komoditet në udhëtim</span></div>
-<div class="stat"><strong>Albania</strong><span>Eksploro Shqipërinë</span></div>
-</div>
+  <!-- FLEET -->
+  <section id="fleet">
+    <div class="container center">
+      <span class="eyebrow reveal">The Collection</span>
+      <h2 class="title reveal">Our Fleet</h2>
+      <div class="divider"></div>
+      <p class="lead reveal">Four distinguished vehicles, each prepared to the highest standard for an unforgettable drive across Albania.</p>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
 
-<section id="cars">
-<div class="section-head">
-<small>FLOTA JONË</small>
-<h2>Zgjidh makinën tënde</h2>
-<p>Gjej makinën ideale për udhëtimin tënd.</p>
-</div>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80" alt="Luxury car at night" loading="lazy">
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">About Us</span>
+        <h2 class="title">About ELITE MOTORS</h2>
+        <div class="divider" style="margin-left:0"></div>
+        <p>ELITE MOTORS is a luxury car rental company based in Albania, created for those who expect more from the road. We offer a refined selection of premium German vehicles, delivered with discretion, professionalism and attention to every detail.</p>
+        <p>Whether you are arriving for business, celebrating a special occasion, or exploring the Albanian Riviera and the mountains in comfort, we make every journey feel exceptional.</p>
+        <p><strong style="color:var(--gold);font-weight:500">Please note:</strong> ELITE MOTORS provides car rentals only. We do not sell vehicles.</p>
+        <div class="stats">
+          <div class="stat"><strong>4</strong><span>Premium Vehicles</span></div>
+          <div class="stat"><strong>2</strong><span>Pickup Locations</span></div>
+          <div class="stat"><strong>1</strong><span>Standard: Excellence</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="cars">
-<div class="car">
-<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85" alt="Chevrolet Camaro">
-<div class="car-info">
-<h3>Chevrolet Camaro</h3>
-<div class="car-type">Sport · Automatic</div>
-<div class="features">
-<span>⚙ Automatike</span><span>👤 4 vende</span><span>⛽ Benzinë</span>
-</div>
-<div class="price-row">
-<div class="price"><strong>€85</strong><span>/ ditë</span></div>
-<button class="book-btn" onclick="openBooking('Chevrolet Camaro')">Rezervo</button>
-</div>
-</div>
-</div>
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container center">
+      <span class="eyebrow reveal">What We Offer</span>
+      <h2 class="title reveal">Our Services</h2>
+      <div class="divider"></div>
+      <div class="cards">
+        <div class="card reveal"><div class="icon">✦</div><h3>Luxury Car Rental</h3><p>Premium sedans and performance wagons available for daily and extended rentals.</p></div>
+        <div class="card reveal"><div class="icon">✈</div><h3>Airport Pickup</h3><p>Collect your vehicle directly at Tirana International Airport upon arrival.</p></div>
+        <div class="card reveal"><div class="icon">♛</div><h3>Tirana City Service</h3><p>Convenient pickup and return in the heart of Tirana, arranged around your schedule.</p></div>
+        <div class="card reveal"><div class="icon">☎</div><h3>Personal Assistance</h3><p>Direct support via WhatsApp and phone for a smooth, personalised experience.</p></div>
+      </div>
+    </div>
+  </section>
 
-<div class="car">
-<img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85" alt="Mercedes Benz">
-<div class="car-info">
-<h3>Mercedes-Benz C-Class</h3>
-<div class="car-type">Premium · Automatic</div>
-<div class="features">
-<span>⚙ Automatike</span><span>👤 5 vende</span><span>⛽ Diesel</span>
-</div>
-<div class="price-row">
-<div class="price"><strong>€65</strong><span>/ ditë</span></div>
-<button class="book-btn" onclick="openBooking('Mercedes-Benz C-Class')">Rezervo</button>
-</div>
-</div>
-</div>
+  <!-- WHY -->
+  <section id="why">
+    <div class="container center">
+      <span class="eyebrow reveal">The Difference</span>
+      <h2 class="title reveal">Why Choose Us</h2>
+      <div class="divider"></div>
+      <div class="why-grid" style="text-align:left">
+        <div class="why reveal"><div class="num">01</div><div><h3>Premium Vehicles</h3><p>Hand-picked Audi and Mercedes-Benz models, maintained and presented immaculately.</p></div></div>
+        <div class="why reveal"><div class="num">02</div><div><h3>Transparent Process</h3><p>Clear communication and confirmed bookings, with no unpleasant surprises.</p></div></div>
+        <div class="why reveal"><div class="num">03</div><div><h3>Personal Service</h3><p>Every client is treated with discretion, respect and individual attention.</p></div></div>
+        <div class="why reveal"><div class="num">04</div><div><h3>Convenient Locations</h3><p>Pickup at Tirana Airport or in Tirana City for effortless travel.</p></div></div>
+        <div class="why reveal"><div class="num">05</div><div><h3>Fast Response</h3><p>Reach us on WhatsApp for quick answers and booking support.</p></div></div>
+        <div class="why reveal"><div class="num">06</div><div><h3>Rentals Only</h3><p>A dedicated rental specialist focused entirely on your driving experience.</p></div></div>
+      </div>
+    </div>
+  </section>
 
-<div class="car">
-<img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="Range Rover">
-<div class="car-info">
-<h3>Range Rover Sport</h3>
-<div class="car-type">SUV · Luxury</div>
-<div class="features">
-<span>⚙ Automatike</span><span>👤 5 vende</span><span>⛽ Diesel</span>
-</div>
-<div class="price-row">
-<div class="price"><strong>€110</strong><span>/ ditë</span></div>
-<button class="book-btn" onclick="openBooking('Range Rover Sport')">Rezervo</button>
-</div>
-</div>
-</div>
-</div>
-</section>
+  <!-- LOCATIONS -->
+  <section id="locations">
+    <div class="container center">
+      <span class="eyebrow reveal">Pickup Points</span>
+      <h2 class="title reveal">Our Locations</h2>
+      <div class="divider"></div>
+      <div class="loc-grid" style="text-align:left">
+        <div class="loc reveal">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80" alt="Airport" loading="lazy">
+          <div><span class="eyebrow" style="margin:0">Airport</span><h3>Tirana International Airport</h3><p>Your car, ready on arrival.</p></div>
+        </div>
+        <div class="loc reveal">
+          <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1200&q=80" alt="City" loading="lazy">
+          <div><span class="eyebrow" style="margin:0">City</span><h3>Tirana City</h3><p>Convenient pickup in the capital.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="why" id="why">
-<div class="section-head">
-<small>PSE TË NA ZGJEDHËSH</small>
-<h2>Udhëto pa shqetësime</h2>
-<p style="color:#b8c0c8">Shërbim i thjeshtë, komoditet dhe fleksibilitet.</p>
-</div>
+  <!-- BOOKING -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-wrap">
+        <div class="booking-side reveal">
+          <span class="eyebrow">Reservations</span>
+          <h2 class="title">Request Your Booking</h2>
+          <div class="divider" style="margin-left:0"></div>
+          <p>Complete the form and choose how you would like to send your request: through our website or directly via WhatsApp.</p>
+          <div class="notice">
+            <strong>Confirmation Required</strong>
+            All booking requests are subject to availability and are only confirmed after ELITE MOTORS contacts you directly. Submitting a request does not guarantee a reservation.
+          </div>
+          <p>Prices are currently <strong style="color:var(--gold);font-weight:500">available on request</strong>. We will share details when confirming your booking.</p>
+        </div>
 
-<div class="why-grid">
-<div class="why-card">
-<div class="icon">🚘</div>
-<h3>Makina cilësore</h3>
-<p>Një flotë makinash për nevoja dhe udhëtime të ndryshme.</p>
-</div>
-<div class="why-card">
-<div class="icon">🕒</div>
-<h3>Rezervim i lehtë</h3>
-<p>Dërgo kërkesën tënde online në pak hapa.</p>
-</div>
-<div class="why-card">
-<div class="icon">🤝</div>
-<h3>Mbështetje</h3>
-<p>Jemi këtu për të të ndihmuar gjatë procesit të rezervimit.</p>
-</div>
-</div>
-</section>
+        <form id="bookingForm" class="reveal" novalidate>
+          <div class="field">
+            <label for="car">Select Car</label>
+            <select id="car" required>
+              <option value="">Choose a vehicle</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field"><label for="pickup">Pickup Date</label><input type="date" id="pickup" required></div>
+            <div class="field"><label for="ret">Return Date</label><input type="date" id="ret" required></div>
+          </div>
+          <div class="field">
+            <label for="loc">Pickup Location</label>
+            <select id="loc" required>
+              <option value="">Choose a location</option>
+              <option>Tirana International Airport</option>
+              <option>Tirana City</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field"><label for="name">Full Name</label><input type="text" id="name" placeholder="Your name" required></div>
+            <div class="field"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="+355 ..." required></div>
+          </div>
+          <div class="field">
+            <label for="req">Special Requests</label>
+            <textarea id="req" placeholder="Child seat, chauffeur enquiry, flight number, etc."></textarea>
+          </div>
+          <div class="form-btns">
+            <button type="button" class="btn btn-gold" id="webBook">Send Website Request</button>
+            <button type="button" class="btn btn-wa" id="waBook">Book via WhatsApp</button>
+          </div>
+          <div id="formMsg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
 
-<section class="contact" id="contact">
-<div class="tag">JEMI KËTU PËR TY</div>
-<h2>Gati për udhëtimin tënd?</h2>
-<p>Na kontakto për informacion dhe rezervime.</p>
-<a href="#cars" class="gold-btn">ZGJIDH MAKINËN</a>
-</section>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container center">
+      <span class="eyebrow reveal">Get in Touch</span>
+      <h2 class="title reveal">Contact</h2>
+      <div class="divider"></div>
+      <div class="contact-grid">
+        <div class="contact-item reveal"><h4>Phone / WhatsApp</h4><a href="tel:+355690000000">+355 69 000 0000</a></div>
+        <div class="contact-item reveal"><h4>Email</h4><a href="mailto:info@elitemotors.al">info@elitemotors.al</a></div>
+        <div class="contact-item reveal"><h4>Based In</h4><p>Tirana, Albania</p></div>
+        <div class="contact-item reveal"><h4>Availability</h4><p>By appointment &amp; request</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DETAIL PAGE -->
+<main id="detail">
+  <div class="container">
+    <a class="back" onclick="goHome('fleet')">← Back to Fleet</a>
+    <div class="detail-grid" id="detailContent"></div>
+  </div>
+</main>
 
 <footer>
-© 2026 <strong>RENTAL PRO</strong> · Rent a Car Albania
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">ELITE <span>MOTORS</span></div>
+        <p>Premium luxury car rentals in Albania. Rentals only – we do not sell vehicles.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="goHome('fleet')" style="cursor:pointer">Our Fleet</a></li>
+          <li><a onclick="goHome('about')" style="cursor:pointer">About</a></li>
+          <li><a onclick="goHome('booking')" style="cursor:pointer">Booking</a></li>
+          <li><a onclick="goHome('contact')" style="cursor:pointer">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a5.2 5.2 0 01-3.1-1.6 5.2 5.2 0 01-1.3-3.1h-3.4v13.4a2.8 2.8 0 11-2-2.7V9.2a6.3 6.3 0 105.4 6.2V8.9a8.6 8.6 0 005 1.6V7.1z"/></svg></a>
+          <a href="https://wa.me/355690000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.200 8.200 0 01-2.4-1.500 9 9 0 01-1.700-2.100c-.2-.3 0-.5.100-.6l.5-.5.3-.5a.6.6 0 000-.6c-.1-.1-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 00-.9.4 3.800 3.800 0 00-1.200 2.800 6.600 6.600 0 001.400 3.500 15 15 0 005.800 5.100c2.100.9 2.900 1 3.900.8a3.300 3.300 0 002.200-1.600 2.700 2.700 0 00.2-1.600c-.1-.1-.3-.2-.6-.3zM12 21.800a9.800 9.800 0 01-5-1.400l-.4-.2-3.700 1 1-3.600-.2-.4A9.800 9.800 0 1112 21.800zM12 0a12 12 0 00-10.300 18L0 24l6.200-1.600A12 12 0 1012 0z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr"></span> ELITE MOTORS. All rights reserved.</span>
+      <span>Luxury Car Rental · Albania</span>
+    </div>
+  </div>
 </footer>
 
-<div class="modal" id="bookingModal">
-<div class="modal-box">
-<span class="close" onclick="closeBooking()">×</span>
-<h2>Kërko rezervim</h2>
-
-<form id="bookingForm">
-<label>Makina</label>
-<input id="selectedCar" readonly required>
-
-<label>Emri dhe mbiemri</label>
-<input id="customerName" required placeholder="Emri juaj">
-
-<label>Numri i telefonit</label>
-<input id="customerPhone" required type="tel" placeholder="+355...">
-
-<label>Email (opsionale)</label>
-<input id="customerEmail" type="email" placeholder="email@example.com">
-
-<label>Data e marrjes</label>
-<input id="startDate" type="date" required>
-
-<label>Data e kthimit</label>
-<input id="endDate" type="date" required>
-
-<button class="gold-btn" type="submit">DËRGO KËRKESËN</button>
-</form>
-</div>
-</div>
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.200 8.200 0 01-2.4-1.500 9 9 0 01-1.700-2.100c-.2-.3 0-.5.100-.6l.5-.5.3-.5a.6.6 0 000-.6c-.1-.1-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 00-.9.4 3.800 3.800 0 00-1.200 2.800 6.600 6.600 0 001.400 3.500 15 15 0 005.800 5.100c2.100.9 2.900 1 3.900.8a3.300 3.300 0 002.200-1.600 2.700 2.700 0 00.2-1.600c-.1-.1-.3-.2-.6-.3zM12 21.800a9.800 9.800 0 01-5-1.400l-.4-.2-3.700 1 1-3.600-.2-.4A9.800 9.800 0 1112 21.800zM12 0a12 12 0 00-10.300 18L0 24l6.200-1.600A12 12 0 1012 0z"/></svg>
+</a>
 
 <script>
-function openBooking(car){
-    document.getElementById("selectedCar").value = car;
-    const today = new Date().toISOString().split("T")[0];
-    document.getElementById("startDate").min = today;
-    document.getElementById("endDate").min = today;
-    document.getElementById("bookingModal").style.display = "flex";
-}
+const WA_NUMBER = "355690000000"; // Replace with real WhatsApp number (no +)
 
-function closeBooking(){
-    document.getElementById("bookingModal").style.display = "none";
-}
-</script>
+const CARS = [
+  {
+    id:"a6", name:"Audi A6", year:"2016", plate:"AA 000 EM",
+    img:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1400&q=80",
+    short:"Refined executive sedan combining elegant design with effortless comfort.",
+    desc:"The Audi A6 is the benchmark of understated luxury. With a spacious, finely crafted interior and a smooth, confident drive, it is ideal for business travel and relaxed journeys across Albania.",
+    specs:[["Model","Audi A6"],["Year","2016"],["Type","Executive Sedan"],["Seats","5"],["Transmission","Automatic"]],
+    features:["Premium leather interior","Climate control","Advanced infotainment","Smooth, quiet ride","Spacious cabin","Rear comfort seating"]
+  },
+  {
+    id:"a7", name:"Audi A7", year:"2020", plate:"AB 000 EM",
+    img:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1400&q=80",
+    short:"A sculpted coupé-style sportback with modern technology and striking presence.",
+    desc:"The Audi A7 blends the elegance of a coupé with everyday practicality. Its sweeping lines, digital cockpit and refined performance make every arrival memorable.",
+    specs:[["Model","Audi A7"],["Year","2020"],["Type","Sportback"],["Seats","4–5"],["Transmission","Automatic"]],
+    features:["Coupé-style design","Digital cockpit","Premium sound system","LED lighting","Luxury interior","Dynamic handling"]
+  },
+  {
+    id:"rs6", name:"Audi RS6", year:"2019", plate:"AC 000 EM",
+    img:"https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1400&q=80",
+    short:"The iconic performance wagon: commanding power wrapped in everyday elegance.",
+    desc:"The Audi RS6 is a legend among high-performance estates. Aggressive styling, exhilarating power and room for luggage make it the ultimate statement for those who want it all.",
+    specs:[["Model","Audi RS6"],["Year","2019"],["Type","Performance Wagon"],["Seats","5"],["Transmission","Automatic"]],
+    features:["High-performance engineering","Sport-tuned interior","Quattro all-wheel drive","Generous luggage space","Bold RS styling","Premium audio"]
+  },
+  {
+    id:"s550", name:"Mercedes-Benz S-Class 550L", year:"S 550 L", plate:"AD 000 EM",
+    img:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1400&q=80",
+    short:"The pinnacle of luxury saloons: long-wheelbase comfort and prestige.",
+    desc:"The Mercedes-Benz S-Class 550L represents the ultimate in chauffeur-grade luxury. Extended rear space, opulent materials and effortless refinement define every mile.",
+    specs:[["Model","Mercedes-Benz S 550 L"],["Class","S-Class Long Wheelbase"],["Type","Luxury Saloon"],["Seats","5"],["Transmission","Automatic"]],
+    features:["Long-wheelbase rear comfort","Fine leather & wood trim","Ambient lighting","Executive ride quality","Advanced comfort features","Prestige presence"]
+  }
+];
 
-<script type="module" src="app.js"></script>
+const $ = s => document.querySelector(s);
+const plateHTML = p => `<div class="plate"><div class="eu">AL</div><div class="num">${p}</div></div>`;
 
-</body>
-</html>
+// Build fleet
+const grid = $("#fleetGrid"), carSel = $("#car");
+CARS.forEach(c=>{
+  grid.insertAdjacentHTML("beforeend",`
+    <article class="car-card reveal">
+      <div class="car-img"><img src="${c.img}" alt="${c.name}" loading="lazy">${plateHTML(c.plate)}</div>
+      <div class="car-body" style="text-align:left">
+        <span class="car-year">${c.year}</span>
+        <h3>${c.name}</h3>
+        <p>${c.short}</p>
+        <div class="price"><small>Daily Rate</small><strong>Price on request</strong></div>
+        <div class="card-btns">
+          <a class="btn btn-outline" onclick="showDetail('${c.id}')">View Details</a>
+          <a class="btn btn-gold" onclick="bookCar('${c.id}')">Book This Car</a>
+        </div>
+      </div>
+    </article>`);
+  carSel.insertAdjacentHTML("beforeend",`<option value="${c.id}">${c.name}${c.year.length==4?' — '+c.year:''}</option>`);
+});
+
+// Detail page
+function showDetail(id){
+  const c = CARS.find(x=>x.id===id);
+  $("#detailContent").innerHTML = `
+    <div class="detail-img">
+      <img src="${c.img}" alt="${c.name}">
+      ${plateHTML(c.plate)}
+    </div>
+    <div class="detail-info">
+      <span class="eyebrow">${c.year}</span>
+      <h1>${c.name}</h1>
+      <div class="divider" style="margin-left:0"></div>
+      <p class="desc">${c.desc}</p>
+      <table class="spec-table">${c.specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join("")}
+        <tr><td>Rental Price</td><td style="color:var(--gold)">Price on request</td></tr>
+      </table>
+      <ul class="features">${c.features.map(f=>`<li>${f}</li>`).join("")}</ul>
+      <div class="card-btns">
+        <a class="btn btn-gold" onclick="bookCar('${c.id}')">Book This Car</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello ELITE MOTORS, I would like to enquire about the '+c.name+'.')}">WhatsApp</a>
+      </div>
+      <p class="note">Promotional plate shown is fictional. Booking requests require confirmation by ELITE MOTORS.</p>
+    </div>`;
+  $("#home").style.display="none";
+  $("#detail").style.display="block";
